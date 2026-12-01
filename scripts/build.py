@@ -410,7 +410,7 @@ def about():
         <li><span class="ab-n s-milton-bg">I</span><div><b>It proposes what ECB monetary policy should be.</b> Milton analyses the data, builds its own forecasts and sets the policy rates it judges optimal under the ECB's <a href="{E(a["mandate_url"])}" rel="noopener">legal mandate</a> — price stability as the primary objective, Article 127(1) of the Treaty on the Functioning of the EU — and the <a href="{E(a["strategy_url"])}" rel="noopener">monetary policy strategy approved in the 2025 strategy assessment</a>.</div></li>
         <li><span class="ab-n s-council-bg">II</span><div><b>It estimates what the human Governing Council will decide.</b> Using only public data — market pricing, analyst surveys, Council members' statements and the latest releases — Milton assigns a probability to each possible outcome of the next meeting.</div></li>
       </ol>
-      <p class="ab-name"><b>Why “Milton”?</b> The name is a homage to Milton Friedman, who argued that monetary policy should follow clear, pre-announced rules rather than case-by-case discretion. An AI central banker is a natural test of that idea: a policymaker whose reasoning is explicit, consistent and published in full.</p>
+      <p class="ab-name"><b>Why “Milton”?</b> A homage to Milton Friedman's case for rules over discretion in monetary policy.</p>
     </div>
     <aside class="ab-creator">
       <div class="cc-kicker">Created by</div>
@@ -488,15 +488,9 @@ def page():
 </header>
 
 <main class="wrap">
-  <nav class="toc"><a href="#about">What is Milton?</a><a href="#data">Latest data</a><a href="#part1">I · Milton's monetary proposal</a><a href="#part2">II · The Council's likely decision</a><a href="#compare">Milton vs the ECB</a><a href="#method">Method</a></nav>
+  <nav class="toc"><a href="#about">What is Milton?</a><a href="#part1">I · Milton's monetary proposal</a><a href="#part2">II · The Council's likely decision</a><a href="#compare">III · Milton vs the ECB</a><a href="#data">IV · Latest data</a><a href="#method">Method</a></nav>
 
   {about()}
-  <section id="data">
-    <div class="sec-head"><span class="sec-num">0</span><div><h2>Latest data</h2><p class="sec-sub">The euro area readings and market prices that feed both parts of the page.</p></div></div>
-    {tiles()}
-    <figure class="card timeline"><figcaption><b>Headline inflation, last 12 months</b><span>HICP, % year on year · shaded area is the overshoot above 2%</span></figcaption>{chart_inflation()}</figure>
-    <figure class="card"><figcaption><b>Yield curve</b><span>{E(CUR["yield_curve"]["label"])} · % · latest {E(fmt_date(CUR["yield_curve"]["as_of"]))}, one month and one year earlier</span></figcaption>{chart_yield()}</figure>
-  </section>
   {evaluation()}
   <section id="part1">
     <div class="sec-head"><span class="sec-num">I</span><div><h2>Milton's monetary proposal</h2><p class="sec-sub">The decision Milton judges optimal under the ECB's <a href="{E(CUR['about']['mandate_url'])}" rel="noopener">legal mandate</a> and its <a href="{E(CUR['about']['strategy_url'])}" rel="noopener">2025 strategy assessment</a>.</p></div></div>
@@ -524,6 +518,13 @@ def page():
     <div class="sec-head"><span class="sec-num">III</span><div><h2>Milton vs the ECB</h2><p class="sec-sub">The official deposit rate, Milton's proposal for each meeting (Part I) and Milton's probability distribution for the Council's decision (Part II).</p></div></div>
     <figure class="card hero timeline"><figcaption><b>Deposit facility rate: official, proposed and expected</b><span>Each meeting column shows the official rate, Milton's proposal (diamond) and Milton's odds (bubbles, with the expected rate as a short bar)</span></figcaption>{chart_compare()}</figure>
     <figure class="card"><figcaption><b>Scoreboard</b><span>How Milton's calls and odds compare with what the Council decided</span></figcaption>{track_record()}</figure>
+  </section>
+
+  <section id="data">
+    <div class="sec-head"><span class="sec-num">IV</span><div><h2>Latest data</h2><p class="sec-sub">The euro area readings and market prices that feed both parts of the page.</p></div></div>
+    {tiles()}
+    <figure class="card timeline"><figcaption><b>Headline inflation, last 12 months</b><span>HICP, % year on year · shaded area is the overshoot above 2%</span></figcaption>{chart_inflation()}</figure>
+    <figure class="card"><figcaption><b>Yield curve</b><span>{E(CUR["yield_curve"]["label"])} · % · latest {E(fmt_date(CUR["yield_curve"]["as_of"]))}, one month and one year earlier</span></figcaption>{chart_yield()}</figure>
   </section>
 
   <section id="method" class="card text">
@@ -676,7 +677,7 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
 .ab-list li{display:flex;gap:12px;align-items:flex-start}
 .ab-n{flex:none;width:30px;height:30px;border-radius:50%;color:#fff;display:grid;place-items:center;font:700 14px Fraunces,Georgia,serif}
 .s-milton-bg{background:var(--milton)}.s-council-bg{background:var(--council)}
-.ab-name{border-top:1px solid var(--rule);padding-top:12px;margin-bottom:0}
+.ab-name{border-top:1px solid var(--rule);padding-top:10px;margin-bottom:0;font-size:13px;color:var(--ink-2)}
 .ab-creator{border-left:1px solid var(--rule);padding-left:20px}
 @media (max-width:820px){.ab-creator{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:14px}}
 .ab-who{font:700 26px Fraunces,Georgia,serif;margin:4px 0}
