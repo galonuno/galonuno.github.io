@@ -1,0 +1,116 @@
+{
+  "edition": {
+    "date": "2026-12-01",
+    "type": "launch",
+    "label": "Launch edition"
+  },
+  "next_meeting": {
+    "date": "2026-12-17",
+    "label": "16–17 December 2026",
+    "note": "New Eurosystem staff projections (first look at 2029) will be published at this meeting."
+  },
+  "rates": {
+    "dfr": 2.50,
+    "mro": 2.65,
+    "mlf": 2.90,
+    "since": "2026-09-16"
+  },
+  "dfr_path": [
+    {"date": "2025-12-18", "dfr": 2.00, "label": "Dec 2025 hold"},
+    {"date": "2026-02-05", "dfr": 2.00, "label": "Feb hold"},
+    {"date": "2026-03-19", "dfr": 2.00, "label": "Mar hold"},
+    {"date": "2026-04-30", "dfr": 2.00, "label": "Apr hold"},
+    {"date": "2026-06-11", "dfr": 2.25, "label": "Jun +25 bp"},
+    {"date": "2026-07-23", "dfr": 2.25, "label": "Jul hold"},
+    {"date": "2026-09-10", "dfr": 2.50, "label": "Sep +25 bp"},
+    {"date": "2026-10-29", "dfr": 2.50, "label": "Oct hold"}
+  ],
+  "tiles": [
+    {"label": "HICP inflation", "value": "3.7%", "sub": "Nov flash · Oct 4.0%", "trend": "down"},
+    {"label": "Core inflation", "value": "2.4%", "sub": "Nov flash · Oct 2.6%", "trend": "down"},
+    {"label": "Energy inflation", "value": "18.1%", "sub": "Nov flash · Oct 21.0%", "trend": "down"},
+    {"label": "Real GDP", "value": "+0.4%", "sub": "Q3 q/q · ex-Ireland +0.2%", "trend": "flat"},
+    {"label": "Wage tracker", "value": "2.8%", "sub": "excl. one-offs, 2027 Q1–Q3 · 2026 2.6%", "trend": "up"},
+    {"label": "Deposit rate", "value": "2.50%", "sub": "since 16 Sep 2026", "trend": "flat"}
+  ],
+  "inflation_monthly": {
+    "months": ["Dec 25", "Jan 26", "Feb 26", "Mar 26", "Apr 26", "May 26", "Jun 26", "Jul 26", "Aug 26", "Sep 26", "Oct 26", "Nov 26"],
+    "headline": [2.0, 1.7, 1.9, 2.6, 3.0, 3.2, 2.8, 2.9, 3.2, 3.8, 4.0, 3.7],
+    "last_is_flash": true
+  },
+  "milton": {
+    "decision": "hike",
+    "change_bp": 25,
+    "new_dfr": 2.75,
+    "new_mro": 2.90,
+    "new_mlf": 3.15,
+    "statement": "I would raise the deposit facility rate by 25 bp to 2.75%, because inflation is set to stay clearly above 2% well into 2027 and the first signs of second-round effects are appearing — but I would give no signal of further hikes.",
+    "reasons": [
+      {"title": "A large, lasting overshoot", "text": "Headline inflation has been above 3% since May and peaked at 4.0% in October. Even after November's easing it is close to twice the target. The 2025 strategy assessment asks for a forceful or persistent response when deviations are large and sustained — and this one is now in its eighth month."},
+      {"title": "The medium term is not back at 2%", "text": "My forecast has headline inflation at 2.8% in 2027 and core at 2.6% — above the September staff baseline — because energy has stayed higher for longer and negotiated wages are drifting up into 2027 (wage tracker excl. one-offs: 2.6% in 2026 → 2.8% in 2027)."},
+      {"title": "Policy is only around neutral", "text": "At 2.50% the deposit rate is at the upper end of neutral estimates. A simple forward-looking Taylor rule on core inflation points to roughly 2.9–3.4%. One more step moves policy slightly into restrictive territory — insurance against de-anchoring."},
+      {"title": "Growth can take it", "text": "The economy grew 0.4% q/q in Q3 (0.2% excluding Ireland), above expectations. A 25 bp step is unlikely to tip the euro area into recession, while waiting risks having to do more later."}
+    ],
+    "guidance": "No pre-commitment. November's downside surprise on core (2.4%) and lower oil prices argue against signalling a tightening cycle. I would describe the step as insurance and keep February fully open in both directions.",
+    "change_mind": [
+      "December staff projections showing inflation back at 2% by 2028 with core below 2.3% in 2027 → I would hold.",
+      "A further sharp drop in oil and gas futures before the meeting → I would hold.",
+      "Core inflation re-accelerating or wage settlements above 3.5% → I would consider 50 bp."
+    ],
+    "forecast": {
+      "years": [2026, 2027, 2028],
+      "note": "Milton's judgmental forecast, starting from the September 2026 ECB staff baseline and adjusted for data since (October–November HICP, Q3 GDP, November wage tracker). Not a model output.",
+      "series": [
+        {"name": "Headline HICP", "milton": [3.0, 2.8, 2.2], "staff": [3.0, 2.5, 2.1]},
+        {"name": "Core HICP", "milton": [2.5, 2.6, 2.3], "staff": [2.5, 2.6, 2.3]},
+        {"name": "Real GDP", "milton": [1.1, 1.2, 1.4], "staff": [0.9, 1.4, 1.5]}
+      ]
+    },
+    "rule": {
+      "formula": "i = r* + π + 0.5(π − 2) + 0.5 × output gap",
+      "assumptions": "r* between 0% and 0.5%; output gap ≈ 0",
+      "rows": [
+        {"label": "Current core (2.4%)", "low": 2.6, "high": 3.1},
+        {"label": "Core forecast 2027 (2.6%)", "low": 2.9, "high": 3.4},
+        {"label": "Headline now (3.7%)", "low": 4.6, "high": 5.1}
+      ],
+      "comment": "Headline-based prescriptions are far higher, which is why the ECB looks through part of the energy shock. Core-based ones sit above today's 2.50%."
+    }
+  },
+  "council": {
+    "outcomes": [
+      {"key": "hike25", "label": "Hike 25 bp → 2.75%", "p": 90},
+      {"key": "hold", "label": "Hold at 2.50%", "p": 9},
+      {"key": "hike50", "label": "Hike 50 bp → 3.00%", "p": 1}
+    ],
+    "summary": "A 25 bp hike is close to a done deal. Markets, every economist polled and the Chief Economist point the same way. I sit slightly below market pricing because Lane tied his support to an unchanged outlook — and November's softer inflation and lower oil prices changed it a little.",
+    "inputs": [
+      {"name": "Market pricing", "reading": "≈96% probability of a December hike after the November flash (CNBC)", "lean": "hike"},
+      {"name": "Analyst poll", "reading": "71 of 71 economists expect 2.75% (Reuters poll, 10–12 Nov)", "lean": "hike"},
+      {"name": "Council signals", "reading": "Lane: prudent to hike if the outlook is unchanged; Nagel and Kazāks openly back a hike", "lean": "hike"},
+      {"name": "Latest data", "reading": "November headline 3.7% and core 2.4%, both below forecasts", "lean": "hold"},
+      {"name": "Leadership transition", "reading": "Lagarde steps down on 7 Feb 2027 — a reason to avoid surprising markets in her last meetings", "lean": "neutral"}
+    ],
+    "voices": [
+      {"member": "Joachim Nagel", "role": "Bundesbank", "score": 2, "note": "Called a December hike 'rather obvious' (10 Nov); sees inflation above 3% in 2027."},
+      {"member": "Mārtiņš Kazāks", "role": "Latvijas Banka", "score": 2, "note": "Said a December hike is likely and further tightening is necessary (12 Nov)."},
+      {"member": "Philip Lane", "role": "Chief Economist", "score": 1, "note": "Prudent to hike if the information set is unchanged in December."},
+      {"member": "Christine Lagarde", "role": "President", "score": 0, "note": "October statement: data-dependent, no pre-commitment to a rate path."}
+    ],
+    "voices_note": "Only members with a sourced public statement since the October meeting are placed. The map fills in as more members speak."
+  },
+  "sources": [
+    {"title": "Eurostat / CNBC — November flash HICP (1 Dec 2026)", "url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html"},
+    {"title": "Investing.com — November flash details: energy 18.1%, core 2.4%", "url": "https://in.investing.com/news/economic-indicators/euro-zone-inflation-slows-to-37-in-november-core-eases-to-24-5732051"},
+    {"title": "Reuters poll via Investing.com — 71/71 expect a December hike", "url": "https://www.investing.com/news/economy-news/ecb-set-for-last-rate-hike-in-december-but-inflation-risks-keep-door-open-for-one-more-reuters-poll-5021053"},
+    {"title": "ECB — Monetary policy decisions, 29 October 2026", "url": "https://ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"},
+    {"title": "ECB — Staff macroeconomic projections, September 2026", "url": "https://www.ecb.europa.eu/press/projections/html/ecb.projections202609_ecbstaff~8e340fc69d.en.html"},
+    {"title": "ECB Economic Bulletin 6/2026 — September projections summary", "url": "https://www.ecb.europa.eu/pub/economic-bulletin/html/eb202606.en.html"},
+    {"title": "ECB — Wage tracker release, 4 November 2026", "url": "https://ecb.europa.eu//press/pr/date/2026/html/ecb.pr261104~caf181d7ac.en.html"},
+    {"title": "Eurostat — HICP October 2026 (monthly history)", "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-18112026-ap"},
+    {"title": "AP — Euro area Q3 GDP +0.4%", "url": "https://www.ajc.com/news/2026/10/europes-economy-brushes-off-energy-shock-from-iran-war-shows-moderate-growth-in-q3/"},
+    {"title": "Investing.com — Nagel and Lane on a December hike", "url": "https://www.investing.com/news/economy-news/ecb-december-rate-hike-expectations-rise-as-bundesbank-chief-flags-inflation-risks-93CH-5016333"},
+    {"title": "Newsquawk — Kazāks: December hike likely (12 Nov)", "url": "https://www.newsquawk.com/headlines/ecbs-kazaks-says-that-a-december-rate-hike-is-likely-as-further-tightening-is-necessary"},
+    {"title": "Roic.ai — Nagel: inflation above 3% in 2027", "url": "https://www.roic.ai/news/ecbs-nagel-signals-inflation-to-stay-above-3-in-2027-bolstering-case-for-december-hike-11-27-2026"}
+  ]
+}
