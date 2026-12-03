@@ -2,7 +2,9 @@
   "edition": {
     "date": "2026-12-01",
     "type": "launch",
-    "label": "Launch edition"
+    "label": "Launch edition",
+    "updated": "2026-12-03",
+    "update_note": "Sources moved to official data where available; provisional proposal for 4 Feb 2027 added."
   },
   "next_meeting": {
     "date": "2026-12-17",
@@ -62,49 +64,60 @@
       "label": "HICP inflation",
       "value": "3.7%",
       "sub": "Nov flash · Oct 4.0%",
-      "trend": "down"
+      "trend": "down",
+      "src": "Eurostat"
     },
     {
       "label": "Core inflation",
       "value": "2.4%",
       "sub": "Nov flash · Oct 2.6%",
-      "trend": "down"
+      "trend": "down",
+      "src": "Investing.com",
+      "secondary": true
+    },
+    {
+      "label": "Services inflation",
+      "value": "3.1%",
+      "sub": "Nov flash · Oct 3.3%",
+      "trend": "down",
+      "src": "Eurostat"
     },
     {
       "label": "Energy inflation",
       "value": "18.1%",
       "sub": "Nov flash · Oct 21.0%",
-      "trend": "down"
+      "trend": "down",
+      "src": "Eurostat"
     },
     {
       "label": "Real GDP",
       "value": "+0.4%",
-      "sub": "Q3 q/q · ex-Ireland +0.2%",
-      "trend": "flat"
+      "sub": "Q3 q/q · Q2 +0.6%",
+      "trend": "down",
+      "src": "Eurostat"
     },
     {
       "label": "Wage tracker",
       "value": "2.8%",
       "sub": "excl. one-offs, 2027 Q1–Q3 · 2026 2.6%",
-      "trend": "up"
-    },
-    {
-      "label": "Deposit rate",
-      "value": "2.50%",
-      "sub": "since 16 Sep 2026",
-      "trend": "flat"
+      "trend": "up",
+      "src": "ECB"
     },
     {
       "label": "2-year AAA yield",
       "value": "3.02%",
       "sub": "27 Nov · a year ago 2.00%",
-      "trend": "up"
+      "trend": "up",
+      "src": "ECB data via euroflation.com",
+      "secondary": true
     },
     {
       "label": "10-year AAA yield",
       "value": "3.31%",
       "sub": "27 Nov · 2s10s slope +29 bp",
-      "trend": "down"
+      "trend": "down",
+      "src": "ECB data via euroflation.com",
+      "secondary": true
     }
   ],
   "inflation_monthly": {
@@ -239,6 +252,24 @@
         }
       ],
       "comment": "Headline-based prescriptions are far higher, which is why the ECB looks through part of the energy shock. Core-based ones sit above today's 2.50%."
+    },
+    "following": {
+      "meeting": "2027-02-04",
+      "label": "4 February 2027",
+      "decision": "hold",
+      "dfr": 2.75,
+      "statement": "Provisionally, I would keep the deposit facility rate at 2.75% on 4 February, because three hikes are still working through the economy and the next staff projections only arrive in March — unless December's projections show inflation above 3% in 2027.",
+      "note": "Expressed as a level: if the Council does not hike in December, Milton would instead raise the rate to 2.75% in February.",
+      "reasons": [
+        "Lags: 75 bp of tightening since June (including December) will still be feeding through; 2.75% is above most estimates of neutral.",
+        "Timing: February brings no new staff projections. March does, and it is the better moment to decide whether more is needed.",
+        "Momentum: core inflation (2.4%) and services (3.1%) eased in November, and energy base effects should start pulling headline inflation down from spring 2027."
+      ],
+      "switch": [
+        "Hike to 3.00% if the December projections put 2027 inflation above 3% with core at 2.7% or more, or January wage settlements run above 3.5%.",
+        "A cut is not on the table while headline inflation is above 3%."
+      ],
+      "confidence": "Provisional — revisited in every edition until the February pre-meeting call."
     }
   },
   "council": {
@@ -317,56 +348,79 @@
   },
   "sources": [
     {
-      "title": "Eurostat / CNBC — November flash HICP (1 Dec 2026)",
-      "url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html"
+      "title": "Eurostat — Flash estimate, euro area inflation, November 2026 (1 Dec 2026)",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-01122026-ap",
+      "kind": "official"
     },
     {
-      "title": "Investing.com — November flash details: energy 18.1%, core 2.4%",
-      "url": "https://in.investing.com/news/economic-indicators/euro-zone-inflation-slows-to-37-in-november-core-eases-to-24-5732051"
+      "title": "Eurostat — HICP October 2026, with monthly history (18 Nov 2026)",
+      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-18112026-ap",
+      "kind": "official"
     },
     {
-      "title": "Reuters poll via Investing.com — 71/71 expect a December hike",
-      "url": "https://www.investing.com/news/economy-news/ecb-set-for-last-rate-hike-in-december-but-inflation-risks-keep-door-open-for-one-more-reuters-poll-5021053"
+      "title": "Eurostat — GDP and employment, Q3 2026 (13 Nov 2026)",
+      "url": "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/2-13112026-ap",
+      "kind": "official"
     },
     {
       "title": "ECB — Monetary policy decisions, 29 October 2026",
-      "url": "https://ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html"
+      "url": "https://ecb.europa.eu/press/pr/date/2026/html/ecb.mp261029~9a493adf17.en.html",
+      "kind": "official"
     },
     {
       "title": "ECB — Staff macroeconomic projections, September 2026",
-      "url": "https://www.ecb.europa.eu/press/projections/html/ecb.projections202609_ecbstaff~8e340fc69d.en.html"
+      "url": "https://www.ecb.europa.eu/press/projections/html/ecb.projections202609_ecbstaff~8e340fc69d.en.html",
+      "kind": "official"
     },
     {
-      "title": "ECB Economic Bulletin 6/2026 — September projections summary",
-      "url": "https://www.ecb.europa.eu/pub/economic-bulletin/html/eb202606.en.html"
+      "title": "ECB — Economic Bulletin 6/2026",
+      "url": "https://www.ecb.europa.eu/pub/economic-bulletin/html/eb202606.en.html",
+      "kind": "official"
     },
     {
       "title": "ECB — Wage tracker release, 4 November 2026",
-      "url": "https://ecb.europa.eu//press/pr/date/2026/html/ecb.pr261104~caf181d7ac.en.html"
+      "url": "https://ecb.europa.eu//press/pr/date/2026/html/ecb.pr261104~caf181d7ac.en.html",
+      "kind": "official"
     },
     {
-      "title": "Eurostat — HICP October 2026 (monthly history)",
-      "url": "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/2-18112026-ap"
+      "title": "ECB — Euro area yield curves (underlying data)",
+      "url": "https://www.ecb.europa.eu/stats/financial_markets_and_interest_rates/euro_area_yield_curves/html/index.en.html",
+      "kind": "official"
     },
     {
-      "title": "ECB euro area yield curves (AAA, Svensson) via euroflation.com — 27 Nov 2026",
-      "url": "https://euroflation.com/eurozone/yield-curve"
+      "title": "euroflation.com — ECB AAA yield curve values, 27 Nov 2026 (republished ECB data)",
+      "url": "https://euroflation.com/eurozone/yield-curve",
+      "kind": "secondary"
     },
     {
-      "title": "AP — Euro area Q3 GDP +0.4%",
-      "url": "https://www.ajc.com/news/2026/10/europes-economy-brushes-off-energy-shock-from-iran-war-shows-moderate-growth-in-q3/"
+      "title": "Investing.com — November flash: core inflation 2.4%",
+      "url": "https://in.investing.com/news/economic-indicators/euro-zone-inflation-slows-to-37-in-november-core-eases-to-24-5732051",
+      "kind": "secondary"
+    },
+    {
+      "title": "CNBC — Market pricing after the November flash",
+      "url": "https://www.cnbc.com/2026/12/01/euro-zone-inflation-interest-rates.html",
+      "kind": "news"
+    },
+    {
+      "title": "Reuters poll via Investing.com — 71/71 economists expect a December hike",
+      "url": "https://www.investing.com/news/economy-news/ecb-set-for-last-rate-hike-in-december-but-inflation-risks-keep-door-open-for-one-more-reuters-poll-5021053",
+      "kind": "news"
     },
     {
       "title": "Investing.com — Nagel and Lane on a December hike",
-      "url": "https://www.investing.com/news/economy-news/ecb-december-rate-hike-expectations-rise-as-bundesbank-chief-flags-inflation-risks-93CH-5016333"
+      "url": "https://www.investing.com/news/economy-news/ecb-december-rate-hike-expectations-rise-as-bundesbank-chief-flags-inflation-risks-93CH-5016333",
+      "kind": "news"
     },
     {
       "title": "Newsquawk — Kazāks: December hike likely (12 Nov)",
-      "url": "https://www.newsquawk.com/headlines/ecbs-kazaks-says-that-a-december-rate-hike-is-likely-as-further-tightening-is-necessary"
+      "url": "https://www.newsquawk.com/headlines/ecbs-kazaks-says-that-a-december-rate-hike-is-likely-as-further-tightening-is-necessary",
+      "kind": "news"
     },
     {
       "title": "Roic.ai — Nagel: inflation above 3% in 2027",
-      "url": "https://www.roic.ai/news/ecbs-nagel-signals-inflation-to-stay-above-3-in-2027-bolstering-case-for-december-hike-11-27-2026"
+      "url": "https://www.roic.ai/news/ecbs-nagel-signals-inflation-to-stay-above-3-in-2027-bolstering-case-for-december-hike-11-27-2026",
+      "kind": "news"
     }
   ],
   "about": {
@@ -417,6 +471,8 @@
       2.76,
       3.27,
       3.29
-    ]
+    ],
+    "secondary_note": "ECB data, read from a site that republishes it (euroflation.com); the ECB Data Portal could not be read directly this edition.",
+    "secondary": true
   }
 }

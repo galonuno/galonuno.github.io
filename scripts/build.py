@@ -176,6 +176,9 @@ def chart_compare():
             dates.append(d)
     if nxt not in dates:
         dates.append(nxt)
+    fol = CUR["milton"].get("following")
+    if fol and fol["meeting"] not in dates:
+        dates.append(fol["meeting"])
     dates = sorted(dates)
     official = {p["date"]: p["dfr"] for p in path}
     for d, m in meetings.items():
@@ -189,6 +192,8 @@ def chart_compare():
         if m.get("milton_dfr") is not None:
             levels.add(m["milton_dfr"])
     levels |= set(cur_probs)
+    if CUR["milton"].get("following"):
+        levels.add(CUR["milton"]["following"]["dfr"])
     ymin = min(levels) - 0.25
     ymax = max(levels) + 0.25
     W, H, L, R, T, B = 1000, 400, 56, 70, 24, 52
@@ -230,15 +235,18 @@ def chart_compare():
                 g.append(f'<text class="vlabel" x="{x(i)+18+r+4:.1f}" y="{y(lvl)+4:.1f}">{p}%</text>')
                 g.append(f'<circle class="hit" cx="{x(i)+18:.1f}" cy="{y(lvl):.1f}" r="{max(r,10):.1f}"{tip(f"{fmt_date(d)} — Milton probability of DFR {lvl:.2f}%: {p}%")}/>')
             g.append(f'<line class="ev s-council" x1="{x(i)+6:.1f}" x2="{x(i)+30:.1f}" y1="{y(ev):.1f}" y2="{y(ev):.1f}"/>')
+        prov = False
+        if fol and d == fol["meeting"]:
+            milton, prov = fol["dfr"], True
         if milton is not None:
             cx, cy, s = x(i) - 14, y(milton), 8
-            g.append(f'<path class="diamond s-milton" d="M{cx:.1f},{cy-s:.1f} L{cx+s:.1f},{cy:.1f} L{cx:.1f},{cy+s:.1f} L{cx-s:.1f},{cy:.1f} Z"/>')
-            g.append(f'<circle class="hit" cx="{cx:.1f}" cy="{cy:.1f}" r="12"{tip(f"{fmt_date(d)} — Milton proposes DFR {milton:.2f}%")}/>')
-        lab = fmt_date(d, short=True) + (" · next" if d == nxt else "")
+            g.append(f'<path class="diamond s-milton{" prov" if prov else ""}" d="M{cx:.1f},{cy-s:.1f} L{cx+s:.1f},{cy:.1f} L{cx:.1f},{cy+s:.1f} L{cx-s:.1f},{cy:.1f} Z"/>')
+            g.append(f'<circle class="hit" cx="{cx:.1f}" cy="{cy:.1f}" r="12"{tip(f"{fmt_date(d)} — Milton {'provisionally ' if prov else ''}proposes DFR {milton:.2f}%")}/>')
+        lab = fmt_date(d, short=True) + (" · next" if d == nxt else (" · provisional" if prov else ""))
         yr = d[2:4]
         g.append(f'<text class="tick{" strong" if d==nxt else ""}" x="{x(i):.1f}" y="{H-B+20}" text-anchor="middle">{E(lab)}</text>'
                  f'<text class="tick" x="{x(i):.1f}" y="{H-B+34}" text-anchor="middle">’{yr}</text>')
-    legend = legend_html([("s-ecb", "Official DFR"), ("s-milton", "Milton's proposal", "diamond"),
+    legend = legend_html([("s-ecb", "Official DFR"), ("s-milton", "Milton's proposal", "diamond"), ("s-milton prov", "Provisional proposal", "diamond"),
                           ("s-council", "Milton's odds for the Council (area ∝ probability)", "bubble"),
                           ("s-council", "Expected DFR under those odds", "ev")])
     return legend + svg(W, H, "".join(g), "Official deposit facility rate, Milton's proposals and Milton's probability distribution for each meeting")
@@ -304,8 +312,32 @@ def tiles():
     for t in CUR["tiles"]:
         out.append(f'<div class="tile"><div class="t-label">{E(t["label"])}</div>'
                    f'<div class="t-value">{E(t["value"])} <span class="t-trend {t["trend"]}" aria-label="{t["trend"]}">{arrows[t["trend"]]}</span></div>'
-                   f'<div class="t-sub">{E(t["sub"])}</div></div>')
-    return '<div class="tiles">' + "".join(out) + "</div>"
+                   f'<div class="t-sub">{E(t["sub"])}</div>'
+                   f'<div class="t-src{" sec" if t.get("secondary") else ""}">{"† " if t.get("secondary") else ""}{E(t.get("src", ""))}</div></div>')
+    note = ('<p class="note">† Secondary source: a site that republishes or reports official data. '
+            'Milton uses official sources (ECB, Eurostat, national central banks) first and flags any figure it could not read from them.</p>'
+            if any(t.get("secondary") for t in CUR["tiles"]) else "")
+    return '<div class="tiles">' + "".join(out) + "</div>" + note
+
+
+def following_card():
+    f = CUR["milton"].get("following")
+    if not f:
+        return ""
+    verb = {"hike": "Raise", "cut": "Cut", "hold": "Keep"}[f["decision"]]
+    rs = "".join(f"<li>{E(r)}</li>" for r in f["reasons"])
+    sw = "".join(f"<li>{E(r)}</li>" for r in f["switch"])
+    return f'''
+<div class="followcard">
+  <div class="cc-kicker">Looking further ahead · {E(f["label"])}</div>
+  <div class="fc-big">{verb} the deposit rate at {pct(f["dfr"])} <span class="badge">Provisional</span></div>
+  <p class="fc-statement">{E(f["statement"])}</p>
+  <div class="grid2 text">
+    <div><h4>Why</h4><ul>{rs}</ul></div>
+    <div><h4>What would change it</h4><ul>{sw}</ul></div>
+  </div>
+  <p class="note">{E(f["note"])} {E(f["confidence"])}</p>
+</div>'''
 
 
 def call_card():
@@ -461,7 +493,15 @@ def page():
     nd, nk = next_update()
     nk_label = {"pre-meeting": "pre-meeting edition", "post-meeting": "post-meeting evaluation", "regular": "regular update"}.get(nk, "")
     days_to = (dt.date.fromisoformat(CUR["next_meeting"]["date"]) - dt.date.fromisoformat(ed["date"])).days
-    srcs = "".join(f'<li><a href="{E(s["url"])}" rel="noopener">{E(s["title"])}</a></li>' for s in CUR["sources"])
+    kinds = [("official", "Official sources", "ECB, Eurostat and national central banks"),
+             ("news", "News and market reports", "used only for market pricing, analyst polls and what officials say"),
+             ("secondary", "Secondary sources †", "sites that republish official data, used only where the official source could not be read")]
+    srcs = ""
+    for k, title, desc in kinds:
+        items = [s for s in CUR["sources"] if s.get("kind", "news") == k]
+        if items:
+            srcs += (f'<h4 class="src-h"><span class="srcb {k}">{E(title)}</span> <span class="tick-t">{E(desc)}</span></h4><ol class="sources">'
+                     + "".join(f'<li><a href="{E(s["url"])}" rel="noopener">{E(s["title"])}</a></li>' for s in items) + "</ol>")
     mind = "".join(f"<li>{E(c)}</li>" for c in CUR["milton"]["change_mind"])
     top = max(CUR["council"]["outcomes"], key=lambda o: o["p"])
     return f'''<!DOCTYPE html>
@@ -480,7 +520,7 @@ def page():
   <div class="wrap">
     <div class="brand"><span class="logo">M</span><div><h1>Milton</h1><p>A prototype of a fully AI-based central banker for the euro area.</p></div></div>
     <div class="meta">
-      <div><span>Edition</span><b>{E(fmt_date(ed["date"]))} · {E(ed["label"])}</b></div>
+      <div><span>Edition</span><b>{E(fmt_date(ed["date"]))} · {E(ed["label"])}{(" · updated " + E(fmt_date(ed["updated"], True))) if ed.get("updated") else ""}</b></div>
       <div><span>Next ECB decision</span><b>{E(fmt_date(CUR["next_meeting"]["date"]))} · in {days_to} days</b></div>
       <div><span>Next update</span><b>{E(fmt_date(nd.isoformat())) if nd else "—"} · {E(nk_label)}</b></div>
     </div>
@@ -496,6 +536,7 @@ def page():
     <div class="sec-head"><span class="sec-num">I</span><div><h2>Milton's monetary proposal</h2><p class="sec-sub">The decision Milton judges optimal under the ECB's <a href="{E(CUR['about']['mandate_url'])}" rel="noopener">legal mandate</a> and its <a href="{E(CUR['about']['strategy_url'])}" rel="noopener">2025 strategy assessment</a>.</p></div></div>
     {call_card()}
     {reasons()}
+    {following_card()}
     <div class="grid2">
       <figure class="card"><figcaption><b>Milton's forecast vs ECB staff</b><span>Annual averages, % · {E(CUR["milton"]["forecast"]["note"])}</span></figcaption>{chart_forecast()}</figure>
     </div>
@@ -524,17 +565,18 @@ def page():
     <div class="sec-head"><span class="sec-num">IV</span><div><h2>Latest data</h2><p class="sec-sub">The euro area readings and market prices that feed both parts of the page.</p></div></div>
     {tiles()}
     <figure class="card timeline"><figcaption><b>Headline inflation, last 12 months</b><span>HICP, % year on year · shaded area is the overshoot above 2%</span></figcaption>{chart_inflation()}</figure>
-    <figure class="card"><figcaption><b>Yield curve</b><span>{E(CUR["yield_curve"]["label"])} · % · latest {E(fmt_date(CUR["yield_curve"]["as_of"]))}, one month and one year earlier</span></figcaption>{chart_yield()}</figure>
+    <figure class="card"><figcaption><b>Yield curve</b><span>{E(CUR["yield_curve"]["label"])} · % · latest {E(fmt_date(CUR["yield_curve"]["as_of"]))}, one month and one year earlier{(" · † " + E(CUR["yield_curve"]["secondary_note"])) if CUR["yield_curve"].get("secondary") else ""}</span></figcaption>{chart_yield()}</figure>
   </section>
 
   <section id="method" class="card text">
     <h3>How Milton works</h3>
-    <p><b>Part I</b> asks what the Governing Council <i>should</i> do: price stability first, a symmetric 2% medium-term target, and — following the 2025 strategy assessment — a forceful or persistent response to large, sustained deviations in either direction, checked against scenarios rather than a single forecast. The forecast starts from the latest Eurosystem/ECB staff projections and is adjusted judgmentally for data released since. Simple policy rules are a cross-check, not the answer.</p>
+    <p><b>Part I</b> asks what the Governing Council <i>should</i> do: price stability first, a symmetric 2% medium-term target, and — following the 2025 strategy assessment — a forceful or persistent response to large, sustained deviations in either direction, checked against scenarios rather than a single forecast. The forecast starts from the latest Eurosystem/ECB staff projections and is adjusted judgmentally for data released since. Simple policy rules are a cross-check, not the answer. Milton also gives a provisional proposal for the meeting after next, revisited in every edition.</p>
+    <p><b>Sources.</b> Data come first from official sources — the ECB, Eurostat and national central banks. News and market reports are used only for market pricing, analyst polls and what officials say. When an official figure cannot be read directly, Milton uses a site that republishes it and marks the figure with †.</p>
     <p><b>Part II</b> asks what the Council <i>will</i> do. It combines market pricing, analyst polls, public statements by Council members, the meeting accounts and data surprises. The probabilities are Milton's own, not the market's.</p>
     <p><b>Schedule.</b> Updated on Mondays: every two weeks, plus the Monday of each meeting week (final call) and the Monday after each decision (evaluation and scoring with the Brier score).</p>
     <p class="fine">Milton was created by <a href="{E(CUR['about']['creator']['url'])}" rel="noopener">{E(CUR['about']['creator']['name'])}</a> and its analysis is generated by Claude, Anthropic's AI model. It is an independent research prototype — not affiliated with the ECB, and not investment advice. Figures come from the public sources listed below; check them before relying on them.</p>
     <h3>Sources for this edition</h3>
-    <ol class="sources">{srcs}</ol>
+    {srcs}
   </section>
 </main>
 <footer class="wrap foot">Milton · created by <a href="{E(CUR['about']['creator']['url'])}" rel="noopener">Galo Nuño</a>, <a href="{E(CUR['about']['creator']['org_url'])}" rel="noopener">IE University</a> · named in homage to Milton Friedman's case for rules in monetary policy · <a href="https://github.com/galonuno/galonuno.github.io">source on GitHub</a></footer>
@@ -670,6 +712,17 @@ svg.chart{width:100%;height:auto;display:block;overflow:visible}
 .hit:focus,.hitr:focus{stroke:var(--ink-3);stroke-width:1}
 #tt{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:8px;max-width:300px;opacity:0;transition:opacity .1s;z-index:10}
 #tt.on{opacity:1}
+.t-src{font-size:11px;color:var(--ink-3);margin-top:4px}.t-src.sec{color:var(--milton-ink)}
+.followcard{background:var(--surface);border:1px dashed var(--milton);border-radius:14px;padding:20px 24px;margin-top:16px}
+.fc-big{font:700 28px Fraunces,Georgia,serif;margin:4px 0}
+.fc-statement{font:400 18px/1.5 Fraunces,Georgia,serif;margin:6px 0 10px}
+.followcard h4{margin:4px 0;font-size:15px}.followcard ul{margin:0;padding-left:18px;font-size:14px;color:var(--ink-2)}
+.badge{font:600 12px Inter,system-ui,sans-serif;vertical-align:middle;padding:3px 10px;border-radius:999px;border:1px solid var(--milton);color:var(--milton-ink)}
+.diamond.prov{fill:var(--surface);stroke:var(--milton);stroke-width:2.5;stroke-dasharray:3 2}
+.sw-diamond.prov{background:transparent;border:2px dashed var(--milton)}
+.src-h{margin:14px 0 4px;font:600 14px Inter,system-ui,sans-serif}.tick-t{font-weight:400;color:var(--ink-3);font-size:12px}
+.srcb{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid currentColor}
+.srcb.official{color:var(--ecb-ink)}.srcb.news{color:var(--ink-2)}.srcb.secondary{color:var(--milton-ink)}
 .about{display:grid;grid-template-columns:1.7fr 1fr;gap:20px;background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:24px;margin-top:20px}
 @media (max-width:820px){.about{grid-template-columns:1fr}}
 .about h2{margin:4px 0 10px;font-size:30px}

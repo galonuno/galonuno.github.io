@@ -4,17 +4,25 @@
       "date": "2026-12-01",
       "type": "launch",
       "meeting": "2026-12-17",
-      "dfr_before": 2.50,
+      "dfr_before": 2.5,
       "milton_dfr": 2.75,
-      "probs": {"2.50": 9, "2.75": 90, "3.00": 1}
+      "probs": {
+        "2.50": 9,
+        "2.75": 90,
+        "3.00": 1
+      }
     }
   ],
   "meetings": [
     {
       "date": "2026-12-17",
-      "dfr_before": 2.50,
+      "dfr_before": 2.5,
       "milton_dfr": 2.75,
-      "probs": {"2.50": 9, "2.75": 90, "3.00": 1},
+      "probs": {
+        "2.50": 9,
+        "2.75": 90,
+        "3.00": 1
+      },
       "official_dfr": null,
       "milton_correct": null,
       "brier": null
