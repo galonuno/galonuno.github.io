@@ -3,8 +3,8 @@
     "date": "2026-12-01",
     "type": "launch",
     "label": "Launch edition",
-    "updated": "2026-12-03",
-    "update_note": "Sources moved to official data where available; provisional proposal for 4 Feb 2027 added."
+    "updated": "2026-12-04",
+    "update_note": "Rationale reframed: the hike is insurance against drifting inflation expectations; wages and core prices do not yet show second-round effects."
   },
   "next_meeting": {
     "date": "2026-12-17",
@@ -90,6 +90,13 @@
       "src": "Eurostat"
     },
     {
+      "label": "Inflation expectations",
+      "value": "2.5%",
+      "sub": "consumers, 5 years ahead · record high · 1y 3.5%, 3y 3.0% (Oct)",
+      "trend": "flat",
+      "src": "ECB Consumer Expectations Survey"
+    },
+    {
       "label": "Real GDP",
       "value": "+0.4%",
       "sub": "Q3 q/q · Q2 +0.6%",
@@ -157,15 +164,15 @@
     "new_dfr": 2.75,
     "new_mro": 2.9,
     "new_mlf": 3.15,
-    "statement": "I would raise the deposit facility rate by 25 bp to 2.75%, because inflation is set to stay clearly above 2% well into 2027 and the first signs of second-round effects are appearing — but I would give no signal of further hikes.",
+    "statement": "I would raise the deposit facility rate by 25 bp to 2.75%, because inflation has been far above target for months and households' inflation expectations are drifting up — five-year expectations are at a record 2.5% — but I would give no signal of further hikes.",
     "reasons": [
       {
         "title": "A large, lasting overshoot",
         "text": "Headline inflation has been above 3% since May and peaked at 4.0% in October. Even after November's easing it is close to twice the target. The 2025 strategy assessment asks for a forceful or persistent response when deviations are large and sustained — and this one is now in its eighth month."
       },
       {
-        "title": "The medium term is not back at 2%",
-        "text": "My forecast has headline inflation at 2.8% in 2027 and core at 2.6% — above the September staff baseline — because energy has stayed higher for longer and negotiated wages are drifting up into 2027 (wage tracker excl. one-offs: 2.6% in 2026 → 2.8% in 2027)."
+        "title": "Expectations are drifting — wages and prices not yet",
+        "text": "This hike is insurance, not a response to second-round effects already under way. In October consumers expected 3.5% inflation one year ahead and 3.0% three years ahead, and five-year expectations stayed at 2.5% for a third month, the highest since the ECB survey began in 2022. Wages and core prices do not show second-round effects yet: the wage tracker excluding one-offs peaks at 2.9% in early 2027 before easing to 2.5%, and core inflation fell to 2.4%. Acting while the drift is confined to expectations is cheaper than acting once it reaches wages."
       },
       {
         "title": "Policy is only around neutral",
@@ -173,11 +180,12 @@
       },
       {
         "title": "Growth can take it",
-        "text": "The economy grew 0.4% q/q in Q3 (0.2% excluding Ireland), above expectations. A 25 bp step is unlikely to tip the euro area into recession, while waiting risks having to do more later."
+        "text": "The economy grew 0.4% q/q in Q3 after 0.6% in Q2, above expectations. A 25 bp step is unlikely to tip the euro area into recession, while waiting risks having to do more later."
       }
     ],
     "guidance": "No pre-commitment. November's downside surprise on core (2.4%) and lower oil prices argue against signalling a tightening cycle. I would describe the step as insurance and keep February fully open in both directions.",
     "change_mind": [
+      "Five-year inflation expectations falling back towards 2.2% in the November consumer survey → a hold becomes the better choice.",
       "December staff projections showing inflation back at 2% by 2028 with core below 2.3% in 2027 → I would hold.",
       "A further sharp drop in oil and gas futures before the meeting → I would hold.",
       "Core inflation re-accelerating or wage settlements above 3.5% → I would consider 50 bp."
@@ -309,8 +317,13 @@
       },
       {
         "name": "Latest data",
-        "reading": "November headline 3.7% and core 2.4%, both below forecasts",
+        "reading": "November headline 3.7% and core 2.4%, both below forecasts; no sign yet of second-round effects in prices",
         "lean": "hold"
+      },
+      {
+        "name": "Inflation expectations",
+        "reading": "Consumers' 5-year expectations at a record 2.5% for three months; 1-year up to 3.5% (ECB survey, October)",
+        "lean": "hike"
       },
       {
         "name": "Leadership transition",
@@ -379,7 +392,12 @@
     },
     {
       "title": "ECB — Wage tracker release, 4 November 2026",
-      "url": "https://ecb.europa.eu//press/pr/date/2026/html/ecb.pr261104~caf181d7ac.en.html",
+      "url": "https://www.ecb.europa.eu/press/pr/date/2026/html/ecb.pr261104~caf181d7ac.en.html",
+      "kind": "official"
+    },
+    {
+      "title": "ECB — Consumer Expectations Survey results, October 2026 (27 Nov 2026)",
+      "url": "https://ecb.europa.eu/press/pr/date/2026/html/ecb.pr261127~2e53af695e.en.html",
       "kind": "official"
     },
     {

@@ -635,7 +635,7 @@ figcaption b{font-size:17px}
 figcaption span{color:var(--ink-2);font-size:13px}
 .note{color:var(--ink-2);font-size:14px;margin:8px 0 0}
 .fine{color:var(--ink-3);font-size:13px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
 .tile{background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:14px}
 .t-label{font-size:13px;color:var(--ink-2)}
 .t-value{font:600 28px Fraunces,Georgia,serif;margin:2px 0}
