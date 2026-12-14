@@ -11,6 +11,22 @@
         "2.75": 90,
         "3.00": 1
       }
+    },
+    {
+      "date": "2026-12-14",
+      "type": "pre-meeting",
+      "meeting": "2026-12-17",
+      "dfr_before": 2.5,
+      "milton_dfr": 2.75,
+      "probs": {
+        "2.50": 6,
+        "2.75": 93,
+        "3.00": 1
+      },
+      "following": {
+        "meeting": "2027-02-04",
+        "milton_dfr": 2.75
+      }
     }
   ],
   "meetings": [
@@ -19,8 +35,8 @@
       "dfr_before": 2.5,
       "milton_dfr": 2.75,
       "probs": {
-        "2.50": 9,
-        "2.75": 90,
+        "2.50": 6,
+        "2.75": 93,
         "3.00": 1
       },
       "official_dfr": null,
